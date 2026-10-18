@@ -1,88 +1,477 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Jagath Devakrishnan</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #0f0f0f;
-            color: #f5f5f5;
-            text-align: center;
-        }
-        header {
-            padding: 80px 20px;
-        }
-        h1 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-        h2 {
-            color: #ff4d8d;
-            font-weight: normal;
-        }
-        section {
-            padding: 40px 20px;
-            max-width: 800px;
-            margin: auto;
-        }
-        .card {
-            background: #1a1a1a;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
-        }
-        a {
-            color: #ff4d8d;
-            text-decoration: none;
-        }
-        footer {
-            padding: 30px;
-            font-size: 14px;
-            color: #888;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Jagath Devakrishnan — Computer Science, Data Science and AI/ML.">
+<title>Jagath Devakrishnan | Portfolio</title>
+
+<style>
+:root {
+  --bg: #090b12;
+  --card: #121625;
+  --text: #f4f6ff;
+  --muted: #a4acc3;
+  --purple: #a78bfa;
+  --cyan: #67e8f9;
+  --border: rgba(174,188,255,.15);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 0%, #7c5cff30, transparent 35rem),
+    radial-gradient(ellipse at 90% 20%, #36d3e620, transparent 30rem),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 18px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #090b12dd;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.nav-links a:hover { color: var(--cyan); }
+
+.hero {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  background: #67e8f90a;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: .8rem;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -5px;
+  margin: 25px 0;
+}
+
+.gradient {
+  background: linear-gradient(100deg, var(--purple), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 1.1rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+}
+
+.btn-primary {
+  background: linear-gradient(100deg, var(--purple), var(--cyan));
+  color: #090b12;
+  border: none;
+}
+
+.terminal {
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #191e31ed, #0d101bed);
+  box-shadow: 0 25px 80px #0005;
+  overflow: hidden;
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dots i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #6ee7b7;
+}
+
+.dots i:first-child { background: #fb7185; }
+.dots i:nth-child(2) { background: #fbbf24; }
+
+.terminal pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #cbd5e1;
+  font: .85rem/2 ui-monospace, monospace;
+}
+
+.purple { color: var(--purple); }
+.cyan { color: var(--cyan); }
+
+section { padding: 70px 0; }
+
+.kicker {
+  color: var(--cyan);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -2px;
+  margin: 10px 0;
+}
+
+.muted { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 28px;
+}
+
+.card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #121625bb;
+  transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa70;
+}
+
+.card h3 { margin-top: 0; }
+
+.card p {
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: .8rem;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #d9def0;
+  background: #ffffff06;
+}
+
+.project-type {
+  color: var(--cyan);
+  font-size: .75rem;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.project-link {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+footer {
+  padding: 25px 0;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: .85rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .contact { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 500px) {
+  h1 { letter-spacing: -3px; }
+  .grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 12px; font-size: .8rem; }
+  .nav-links a:nth-child(2) { display: none; }
+  .contact { padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-    <h1>Jagath Devakrishnan</h1>
-    <h2>Android Developer | Data Science Student</h2>
+<nav>
+  <a class="logo" href="#home">JD<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero container" id="home">
+  <div>
+    <span class="badge">CS STUDENT · DATA SCIENCE</span>
+    <h1>Hey, I'm<br><span class="gradient">Jagath Dev.</span></h1>
+    <p>
+      Computer Science undergraduate exploring Data Science,
+      Artificial Intelligence and software development.
+      I learn by building, experimenting and improving every day.
+    </p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#projects">Explore my work ↘</a>
+      <a class="btn" href="mailto:jagathdevak@gmail.com">Contact me ↗</a>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <pre><span class="cyan">const</span> developer = {
+  name: <span class="purple">"Jagath Devakrishnan"</span>,
+  degree: <span class="purple">"B.Sc. Computer Science"</span>,
+  specialization: <span class="purple">"Data Science"</span>,
+  interests: [
+    <span class="purple">"AI / ML"</span>,
+    <span class="purple">"Data Analytics"</span>,
+    <span class="purple">"Software Development"</span>
+  ],
+  mindset: <span class="purple">"Build. Learn. Repeat."</span>
+};</pre>
+  </div>
 </header>
 
-<section>
-    <h3>About Me</h3>
+<section id="about">
+  <div class="container">
+    <div class="kicker">01 / ABOUT ME</div>
+    <h2>Curious by nature.<br>Building for the future.</h2>
+
     <div class="card">
+      <p class="muted">
+        I'm pursuing a B.Sc. in Computer Science (Honours)
+        with a specialization in Data Science at St. Thomas College
+        Kozhencherry. I'm interested in using software, data and AI
+        to solve practical problems. I have also completed a
+        60-day AI/ML internship at IPSR Solutions Limited.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="kicker">02 / MY TOOLKIT</div>
+    <h2>Skills & technologies</h2>
+    <p class="muted">Tools I'm learning and working with.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>📊 Data & Analytics</h3>
+        <div class="tags">
+          <span class="tag">SQL / MySQL</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Statistics</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🤖 AI & Machine Learning</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">AI / ML</span>
+          <span class="tag">Generative AI</span>
+          <span class="tag">Hugging Face</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💻 Development</h3>
+        <div class="tags">
+          <span class="tag">PHP</span>
+          <span class="tag">Java</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">Git / GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="kicker">03 / MY WORK</div>
+    <h2>Projects that show my growth.</h2>
+    <p class="muted">
+      Replace the example links and descriptions below with your real projects.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="project-type">DATA ANALYTICS</span>
+        <h3>Data Analytics Project</h3>
         <p>
-            I am an undergraduate specializing in Android Application Development and Data Science.
-            I focus on building structured mobile applications while exploring data-driven systems.
-            Passionate about disciplined learning and long-term technical growth.
+          Showcase a data project, dashboard, or analysis.
+          Explain the problem, tools used, and insights discovered.
         </p>
+        <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+      </div>
+
+      <div class="card">
+        <span class="project-type">AI / MACHINE LEARNING</span>
+        <h3>AI/ML Experiment</h3>
+        <p>
+          Feature a machine learning model, notebook, or AI application.
+          Add results, setup instructions and a demo if available.
+        </p>
+        <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+      </div>
+
+      <div class="card">
+        <span class="project-type">WEB DEVELOPMENT</span>
+        <h3>PHP Mini Project</h3>
+        <p>
+          Showcase your college mini project, its main features,
+          technologies and what you learned while building it.
+        </p>
+        <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+      </div>
     </div>
+  </div>
 </section>
 
-<section>
-    <h3>Skills</h3>
-    <div class="card">
-        Android Development (Java, XML)<br>
-        Data Analysis & Basic Statistics<br>
-        Git & GitHub<br>
-        Problem Solving & Analytical Thinking
+<section id="contact">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <div class="kicker">04 / GET IN TOUCH</div>
+        <h2>Let's build something useful.</h2>
+        <p class="muted">
+          Open to learning opportunities, collaborations
+          and connecting with fellow developers.
+        </p>
+      </div>
+      <div class="buttons">
+        <a class="btn btn-primary" href="mailto:jagathdevak@gmail.com">Email me ↗</a>
+        <a class="btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
     </div>
+  </div>
 </section>
-
-<section>
-    <h3>Contact</h3>
-    <div class="card">
-        Email: <a href="mailto:jagathdevak@gmail.com">jagathdevak@gmail.com</a>
-    </div>
-</section>
+</main>
 
 <footer>
-    © 2026 Jagath Deva K
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Jagath Devakrishnan</span>
+    <span>Designed with curiosity. Built with code.</span>
+  </div>
 </footer>
 
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
-</html>
+        </html>
+    
